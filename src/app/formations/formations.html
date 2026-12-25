@@ -1,0 +1,100 @@
+<div class="page-formations">
+  
+  <!-- HERO -->
+<section class="hero-page">
+  <div class="hero-page-overlay"></div>
+  <div class="hero-page-content">
+    <span class="hero-page-badge">Formations</span>
+    <h1>FORMATIONS<span> SELON VOTRE BESOIN</span></h1>
+    <p>Développez vos compétences avec nos formations adaptées à vos besoins.</p>
+  </div>
+</section>
+
+  <!-- LANGUES -->
+  <section class="categorie">
+    <div class="categorie-header">
+      <div class="categorie-icon-box">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Formations en Langues</h2>
+        <p class="categorie-subtitle">Maîtrisez une nouvelle langue avec nos formateurs natifs certifiés</p>
+      </div>
+    </div>
+    
+    <div class="formations-grid">
+      <div class="formation-card" *ngFor="let f of formationsLangues" [class.featured]="f.populaire">
+        <div class="card-glow"></div>
+        <div class="card-badge" *ngIf="f.populaire">Populaire</div>
+        <div class="card-icon-box">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <h3>{{ f.titre }}</h3>
+        <p>{{ f.description }}</p>
+        <div class="card-footer">
+          <span class="niveau">{{ f.niveau }}</span>
+          <span class="card-duree">{{ f.duree }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUREAUTIQUE -->
+  <section class="categorie">
+    <div class="categorie-header">
+      <div class="categorie-icon-box bureau">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Formations en Bureautique</h2>
+        <p class="categorie-subtitle">Devenez autonome avec les outils indispensables du monde professionnel</p>
+      </div>
+    </div>
+    
+    <div class="formations-grid">
+      <div class="formation-card" *ngFor="let f of formationsBureautique" [class.featured]="f.populaire">
+        <div class="card-glow"></div>
+        <div class="card-badge" *ngIf="f.populaire">Populaire</div>
+        <div class="card-icon-box bureau">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+          </svg>
+        </div>
+        <h3>{{ f.titre }}</h3>
+        <p>{{ f.description }}</p>
+        <div class="card-footer">
+          <span class="niveau">{{ f.niveau }}</span>
+          <span class="card-duree">{{ f.duree }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-glow"></div>
+    <h2>Prêt à vous former ?</h2>
+    <p>Contactez-nous pour plus d'informations ou pour vous inscrire.</p>
+    <a routerLink="/contact" class="btn-primary">
+      Nous contacter
+      <span class="btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </a>
+  </section>
+
+</div>

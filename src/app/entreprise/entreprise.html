@@ -1,0 +1,40 @@
+<div class="page-entreprise">
+  
+<section class="hero-page">
+  <div class="hero-page-overlay"></div>
+  <div class="hero-page-content">
+    <span class="hero-page-badge">Entreprise</span>
+    <h1>FORMATIONS <span>POUR VOTRE ENTREPRISE</span></h1>
+    <p>Des formations sur mesure pour accompagner vos équipes.</p>
+  </div>
+</section>
+
+  <div class="formations-grid">
+    <div class="formation-card" *ngFor="let f of formations">
+      <div class="card-glow"></div>
+      <div class="card-badge-type">{{ f.categorie === 'langues' ? 'Langues' : 'Bureautique' }}</div>
+      <div class="card-badge" *ngIf="f.populaire">Populaire</div>
+      <h3>{{ f.titre }}</h3>
+      <p>{{ f.description }}</p>
+      <div class="card-footer">
+        <span class="niveau">{{ f.niveau }}</span>
+        <span class="card-duree">{{ f.duree }}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta">
+    <div class="cta-glow"></div>
+    <h2>Prêt à former vos équipes ?</h2>
+    <p>Contactez-nous pour un devis personnalisé.</p>
+    <a href="/contact" class="btn-primary">
+      Demander un devis
+      <span class="btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </a>
+  </section>
+
+</div>

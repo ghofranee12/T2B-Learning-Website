@@ -1,0 +1,47 @@
+.page-mentions { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+.hero-mentions {
+  text-align: center;
+  padding: 60px 30px;
+  margin-bottom: 50px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.hero-mentions h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem;
+  color: #0f172a;
+}
+
+.hero-mentions h1 span {
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mentions-content {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid rgba(124, 58, 237, 0.08);
+}
+
+.mentions-content h3 {
+  color: #7c3aed;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.mentions-content h3:first-child {
+  margin-top: 0;
+}
+
+.mentions-content p {
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}

@@ -1,0 +1,183 @@
+<div class="page-contact">
+  
+  <!-- HERO -->
+<section class="hero-page">
+  <div class="hero-page-overlay"></div>
+  <div class="hero-page-content">
+    <span class="hero-page-badge">Contact</span>
+    <h1>PARLONS DE VOS <span>BESOINS EN FORMATION</span></h1>
+    <p>Une question ? Notre équipe est à votre écoute.</p>
+  </div>
+</section>
+
+  <div class="contact-wrapper">
+    
+    <!-- FORMULAIRE -->
+    <div class="contact-form">
+      <div class="form-glow"></div>
+      <h3>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Envoyez-nous un message
+      </h3>
+
+      <!-- Succès -->
+      <div class="success-message" [class.hidden]="!sent">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <h4>Message envoyé avec succès !</h4>
+        <p>Nous vous répondrons dans les plus brefs délais.</p>
+        <button class="btn-primary" type="button" (click)="resetForm()">Envoyer un autre message</button>
+      </div>
+
+      <!-- Formulaire -->
+      <form [class.hidden]="sent" (submit)="envoyerMessage($event)">
+        <div class="form-group">
+          <label>Nom complet *</label>
+          <input type="text" [(ngModel)]="nom" name="nom" placeholder="Votre nom" required title="Nom complet">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" [(ngModel)]="email" name="email" placeholder="Votre email" required title="Email">
+        </div>
+        <div class="form-group">
+          <label>Téléphone * </label>
+          <input type="tel" [(ngModel)]="telephone" name="telephone" required placeholder="Votre téléphone" title="Téléphone">
+        </div>
+        <div class="form-group">
+          <label>Sujet *</label>
+          <select [(ngModel)]="sujet" name="sujet" required title="Sujet">
+            <option value="">Choisir un sujet</option>
+            <option value="Formation en langues">Formation en langues</option>
+            <option value="Formation en bureautique">Formation en bureautique</option>
+            <option value="Formation pour entreprise">Formation pour entreprise</option>
+            <option value="Demande de catalogue">Demande de catalogue</option>
+            <option value="Autre demande">Autre demande</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message *</label>
+          <textarea rows="5" [(ngModel)]="message" name="message" required placeholder="Votre message..." title="Message"></textarea>
+        </div>
+        
+        <div class="error-message" [class.hidden]="!error">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Veuillez remplir tous les champs obligatoires (*).
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Envoyer le message
+        </button>
+      </form>
+    </div>
+
+    <!-- INFOS -->
+    <div class="contact-infos">
+      <div class="form-glow"></div>
+      <h3>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+        </svg>
+        Nos coordonnées
+      </h3>
+      
+      <div class="info-item">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Adresse</h4>
+          <p>Centre Médical Al Ahmadi 9, El Mourouj 2074<br>Tunisie</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Téléphone</h4>
+          <p>46 900 960</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Email</h4>
+          <p>formation@t2blearning.com</p>
+          <p>formation.t2b@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <h4>Horaires</h4>
+          <p>Lundi - Samedi : 8h30 - 18h</p>
+        </div>
+      </div>
+
+      <div class="reseaux">
+        <h4>Suivez-nous</h4>
+        <div class="reseaux-icons">
+          <a href="https://www.facebook.com/share/19LHKA6EMu/" class="social-icon" title="Facebook">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/t2blearning?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" class="social-icon" title="Instagram">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/t2b-learning/" class="social-icon" title="LinkedIn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTE -->
+  <section class="carte">
+    <h2>Nous trouver</h2>
+    <div class="carte-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d888.072833297325!2d10.216641720603432!3d36.72000241990074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd370e0cdf4017%3A0xe09a4b34b3603931!2sCentre%20de%20Formation%20T2bLearning!5e0!3m2!1sfr!2stn!4v1785320864015!5m2!1sfr!2stn" class="carte-iframe" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Localisation T2B Learning"></iframe>
+    </div>
+  </section>
+
+</div>

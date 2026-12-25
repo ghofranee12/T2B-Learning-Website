@@ -1,0 +1,302 @@
+.page-apropos { max-width: 1000px; margin: 0 auto; }
+
+/* ========== HERO ========== */
+.hero-apropos {
+  text-align: center;
+  padding: 100px 30px 80px;
+  border-radius: 30px;
+  margin-bottom: 80px;
+  background: white;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 8px 60px rgba(124, 58, 237, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.35;
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero-glow-1 {
+  width: 350px; height: 350px;
+  background: #7c3aed;
+  top: -120px; right: -120px;
+}
+
+.hero-glow-2 {
+  width: 250px; height: 250px;
+  background: #ec4899;
+  bottom: -100px; left: -100px;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.1); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: #7c3aed;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.badge-dot {
+  width: 8px; height: 8px;
+  background: #7c3aed;
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); }
+}
+
+.hero-apropos h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 3.5rem;
+  color: #0f172a;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+
+.hero-apropos h1 span {
+  background: linear-gradient(135deg, #7c3aed, #ec4899, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-apropos p {
+  color: #64748b;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== SECTIONS ========== */
+h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+/* --- HISTOIRE --- */
+.histoire { margin-bottom: 80px; }
+.histoire p { text-align: center; color: #64748b; font-size: 1.1rem; line-height: 2; max-width: 750px; margin: 0 auto 15px; }
+
+/* --- VALEURS --- */
+.valeurs { margin-bottom: 80px; }
+.valeurs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; }
+
+.valeur-card {
+  background: white;
+  border: 1px solid rgba(124, 58, 237, 0.08);
+  border-radius: 20px;
+  padding: 35px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%; right: -50%;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+  transition: all 0.5s ease;
+}
+
+.valeur-card:hover .card-glow { width: 250px; height: 250px; opacity: 1.5; }
+.valeur-card:hover { transform: translateY(-10px); border-color: rgba(124, 58, 237, 0.25); box-shadow: 0 20px 50px rgba(124, 58, 237, 0.1); }
+.valeur-card span { font-size: 2.5rem; display: block; margin-bottom: 15px; position: relative; }
+.valeur-card h4 { color: #0f172a; margin-bottom: 10px; font-weight: 600; position: relative; }
+.valeur-card p { color: #64748b; font-size: 0.9rem; position: relative; }
+
+/* --- ÉQUIPE --- */
+.equipe { margin-bottom: 80px; }
+.equipe-intro { text-align: center; color: #64748b; margin-bottom: 35px; }
+.equipe-grid { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; }
+
+.membre-card {
+  background: white;
+  border: 1px solid rgba(124, 58, 237, 0.08);
+  border-radius: 20px;
+  padding: 35px 25px;
+  text-align: center;
+  min-width: 200px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.membre-card:hover { transform: translateY(-10px); border-color: rgba(124, 58, 237, 0.25); box-shadow: 0 20px 50px rgba(124, 58, 237, 0.1); }
+.membre-avatar { font-size: 3.5rem; margin-bottom: 15px; position: relative; }
+.membre-card h4 { color: #0f172a; font-weight: 600; position: relative; }
+.membre-role { color: #ec4899; font-weight: 600; font-size: 0.9rem; position: relative; }
+.membre-card p:last-child { color: #64748b; font-size: 0.9rem; position: relative; }
+
+/* --- CHIFFRES --- */
+.chiffres { margin-bottom: 80px; }
+.chiffres-grid { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; }
+
+.chiffre-card {
+  background: white;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  border-radius: 20px;
+  padding: 35px 25px;
+  text-align: center;
+  min-width: 160px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s ease;
+}
+
+.chiffre-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(124, 58, 237, 0.1); }
+.chiffre-nb { font-family: 'Clash Display', sans-serif; font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #7c3aed, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; position: relative; }
+.chiffre-card p { color: #64748b; font-size: 0.9rem; position: relative; }
+
+/* --- CTA --- */
+.cta-apropos {
+  text-align: center;
+  background: white;
+  padding: 80px 40px;
+  border-radius: 30px;
+  margin-bottom: 40px;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(124, 58, 237, 0.05) 0%, transparent 70%); }
+.cta-apropos h2 { font-family: 'Clash Display', sans-serif; font-size: 2.5rem; color: #0f172a; margin-bottom: 15px; position: relative; }
+.cta-apropos p { color: #64748b; margin-bottom: 35px; font-size: 1.1rem; position: relative; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: white; padding: 16px 35px; border-radius: 14px;
+  text-decoration: none; font-weight: 600; font-size: 1rem;
+  transition: all 0.4s ease; box-shadow: 0 8px 30px rgba(124, 58, 237, 0.3); position: relative;
+}
+
+.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(124, 58, 237, 0.5); }
+.btn-icon { transition: transform 0.3s ease; }
+.btn-primary:hover .btn-icon { transform: translateX(4px); }
+@media (max-width: 768px) {
+  .hero-apropos {
+    padding: 50px 20px;
+  }
+  
+  .hero-apropos h1 {
+    font-size: 2rem;
+  }
+  
+  .valeurs-grid,
+  .equipe-grid,
+  .chiffres-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cta-apropos {
+    padding: 40px 20px;
+  }
+}
+.hero-page {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 70px;
+}
+
+.hero-page-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(45,27,78,0.88), rgba(108,62,184,0.65), rgba(190,24,93,0.5));
+  z-index: 1;
+}
+
+.hero-page-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.hero-page-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-page-content h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 3.5rem;
+  color: white !important;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero-page-content h1 span {
+  background: linear-gradient(135deg, #f9f8f6, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-page-content p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.8);
+}
+
+@media (max-width: 768px) {
+  .hero-page { height: 300px; }
+  .hero-page-content h1 { font-size: 2rem; }
+}
+/* Choisis une image différente par page ou la même */
+.hero-page {
+  background-image: url('../../assets/images/logo.png');
+}

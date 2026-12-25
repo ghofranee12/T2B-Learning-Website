@@ -1,0 +1,117 @@
+<div class="page-accueil">
+  
+  <!-- SLIDER HERO -->
+  <section class="hero-slider">
+    <swiper-container 
+      class="hero-swiper"
+      slides-per-view="1"
+      loop="true"
+      autoplay-delay="5000"
+      speed="800"
+      effect="fade"
+      navigation="true"
+      pagination="true"
+      pagination-clickable="true">
+
+      <swiper-slide>
+        <div class="slide-content slide-1">
+          <div class="slide-text">
+            <span class="slide-badge">Centre de formation certifié</span>
+            <h1>Donnez vie à <span>votre potentiel</span></h1>
+            <p>T2B Learning vous accompagne dans votre réussite</p>
+            <button onclick="window.location.href='/formations'" class="btn-primary">Explorer les formations →</button>          </div>
+        </div>
+      </swiper-slide>
+      
+      <swiper-slide>
+        <div class="slide-content slide-2">
+          <div class="slide-text">
+            <span class="slide-badge">Formations professionnelles</span>
+            <h1>Des formations <span>pour votre entreprise</span></h1>
+            <p>Solutions sur mesure pour vos équipes</p>
+            <button onclick="window.location.href='/entreprise'" class="btn-primary">Découvrir →</button>          </div>
+        </div>
+      </swiper-slide>
+      
+      <swiper-slide>
+        <div class="slide-content slide-3">
+          <div class="slide-text">
+            <span class="slide-badge">Nouveau catalogue</span>
+            <h1>Explorez <span>notre catalogue</span></h1>
+            <p>Langues et bureautique pour tous les niveaux</p>
+            <button onclick="window.location.href='/catalogue'" class="btn-primary">Voir le catalogue →</button>          </div>
+        </div>
+      </swiper-slide>
+      
+    </swiper-container>
+  </section>
+
+  <!-- FORMATIONS -->
+  <section class="formations-section">
+    <div class="section-header">
+      <span class="section-tag">Nos formations</span>
+      <h2>Ce que nous <span class="gradient-text">proposons</span></h2>
+      <p>Des programmes conçus pour tous les niveaux</p>
+    </div>
+    
+    <div class="formations-grid">
+      <div class="formation-card">
+        <div class="card-glow"></div>
+        <div class="card-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+          </svg>
+        </div>
+        <h3>Langues</h3>
+        <p>Anglais, Français, Espagnol, Allemand et plus. Formateurs natifs certifiés.</p>
+        <ul class="card-features">
+          <li>Cours personnalisés</li><li>Préparation certifications</li><li>Conversation & grammaire</li>
+        </ul>
+        <a routerLink="/formations" class="card-link">En savoir plus →</a>
+      </div>
+      
+      <div class="formation-card featured">
+        <div class="card-glow"></div>
+        <div class="card-badge">Populaire</div>
+        <div class="card-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3>Bureautique</h3>
+        <p>Excel, Word, PowerPoint, Outlook. De débutant à expert.</p>
+        <ul class="card-features">
+          <li>Ateliers pratiques</li><li>Exercices concrets</li><li>Support continu</li>
+        </ul>
+        <a routerLink="/formations" class="card-link">En savoir plus →</a>
+      </div>
+    </div>
+  </section>
+
+<!-- PARTENAIRES -->
+<section class="partners-section">
+  <div class="section-header">
+    <span class="section-tag">Ils nous font confiance</span>
+    <h2>Nos <span class="gradient-text">Partenaires</span></h2>
+  </div>
+  
+  <div class="partners-grid">
+    <div class="partner-card partner-logo-1"></div>
+    <div class="partner-card partner-logo-2"></div>
+    <div class="partner-card partner-logo-3"></div>
+    <div class="partner-card partner-logo-4"></div>
+  </div>
+</section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <h2>Prêt à <span class="gradient-text">commencer</span> ?</h2>
+    <p>Rejoignez nos 500+ apprenants et développez vos compétences dès aujourd'hui.</p>
+    <a href="/contact" class="btn-primary">
+      Demander une inscription
+      <span class="btn-icon">→</span>
+    </a>
+  </section>
+  
+</div>

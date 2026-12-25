@@ -1,0 +1,35 @@
+<div class="detail-page">
+  <div *ngIf="loading" class="loading-text">Chargement...</div>  
+  <button class="btn-back" (click)="goBack()">← Retour</button>
+
+  <div class="detail-container">
+    
+    <div class="detail-image" *ngIf="item?.image" (click)="openImage()">
+      <img [src]="item?.image" [alt]="item?.titre" (click)="openImage()" title="o"/>
+      <div class="image-overlay">
+        <span> Cliquer pour agrandir</span>
+      </div>
+    </div>
+
+    <div class="detail-badge">{{ item?.type }}</div>
+    
+    <h1>{{ item?.titre }}</h1>
+    <div class="detail-meta">
+      <span>{{ item?.duree }}</span>
+      <span>{{ item?.niveau }}</span>
+    </div>
+
+    <div class="detail-description">
+      <p>{{ item?.description }}</p>
+    </div>
+
+    <a href="/contact" class="btn-inscription">Demander une inscription</a>
+
+  </div>
+
+  <div class="lightbox" [class.active]="showFullImage" (click)="closeImage()">
+    <button class="lightbox-close" (click)="closeImage()">✕</button>
+    <img [src]="item?.image" [alt]="item?.titre" (click)="$event.stopPropagation()" title="img"/>
+  </div>
+
+</div>

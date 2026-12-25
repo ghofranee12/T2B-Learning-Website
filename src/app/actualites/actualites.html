@@ -1,0 +1,62 @@
+<div class="page-actualites">
+  
+  <!-- HERO -->
+<section class="hero-page">
+  <div class="hero-page-overlay"></div>
+  <div class="hero-page-content">
+    <span class="hero-page-badge">Actualitès</span>
+    <h1>RESTEZ INFORMÉ DE <span>NOS ACTUALITÉS</span></h1>
+    <p>Suivez nos dernières actualités et nouveautés.</p>
+  </div>
+</section>
+
+  <!-- ARTICLES -->
+  <div class="articles-grid">
+    
+    <article class="article-card" *ngFor="let item of items" [class.featured]="item.featured">
+      <div class="card-glow"></div>
+      
+      <div class="card-badge" [class.hidden]="!item.featured">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        Nouveau
+      </div>
+      
+      <div class="article-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+        </svg>
+      </div>
+      
+      <div class="article-date">{{ item.date }}</div>
+      <h3>{{ item.titre }}</h3>
+      <p>{{ item.description }}</p>
+      
+      <div class="article-footer">
+        <span class="article-tag">{{ item.tag }}</span>
+        
+      </div>
+    </article>
+
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-news">
+    <div class="cta-glow"></div>
+    <h2>Restez informé</h2>
+    <p>Inscrivez-vous pour recevoir nos actualités et offres spéciales.</p>
+    <a routerLink="/contact" class="btn-primary">
+      Nous contacter
+      <span class="btn-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </span>
+    </a>
+  </section>
+
+</div>

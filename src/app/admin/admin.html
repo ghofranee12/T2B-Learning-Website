@@ -1,0 +1,217 @@
+<div class="admin-page">
+
+  <!-- LOGIN -->
+  <div class="admin-box" *ngIf="!isLoggedIn">
+    <div class="admin-logo">
+      <div class="admin-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h2>T2B Learning</h2>
+      <p class="admin-subtitle">Espace administration</p>
+    </div>
+
+    <div class="admin-input-group">
+      <label>Identifiant</label>
+      <div class="admin-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <input type="text" placeholder="admin" [(ngModel)]="username" class="admin-input" title="Identifiant">
+      </div>
+    </div>
+
+    <div class="admin-input-group">
+      <label>Mot de passe</label>
+      <div class="admin-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <input [type]="showPassword ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="password" class="admin-input" title="Mot de passe">
+      </div>
+    </div>
+
+    <label class="show-pass"><input type="checkbox" (change)="togglePassword()" title="Afficher le mot de passe"> Afficher le mot de passe</label>
+
+    <div class="error" *ngIf="errorMessage">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <button class="btn-login" (click)="login()" title="Se connecter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+      </svg>
+      Se connecter
+    </button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="admin-dashboard" *ngIf="isLoggedIn">
+    
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <div class="admin-logo-icon small">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <span>T2B Admin</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item" [class.active]="activeSection === 'dashboard'" (click)="showSection('dashboard')" title="Dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" [class.active]="activeSection === 'messages'" (click)="showSection('messages')" title="Messages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Messages <span class="badge" *ngIf="getUnreadCount() > 0">{{ getUnreadCount() }}</span>
+        </button>
+        <button class="nav-item" [class.active]="activeSection === 'formations'" (click)="showSection('formations')" title="Formations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Formations
+        </button>
+        <button class="nav-item" [class.active]="activeSection === 'entreprise'" (click)="showSection('entreprise')" title="Formations Entreprise">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Entreprise
+        </button>
+        <button class="nav-item" [class.active]="activeSection === 'catalogue'" (click)="showSection('catalogue')" title="Catalogue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Catalogue
+        </button>
+        <button class="nav-item" [class.active]="activeSection === 'actualites'" (click)="showSection('actualites')" title="Actualités">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Actualités
+        </button>
+        <button class="nav-item" (click)="openUsernameForm()" title="Changer l'identifiant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Identifiant
+        </button>
+        <button class="nav-item" (click)="openPasswordForm()" title="Changer le mot de passe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Mot de passe
+        </button>
+      </nav>
+      
+      <button class="nav-item logout" (click)="logout()" title="Déconnexion">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Déconnexion
+      </button>
+    </aside>
+
+    <main class="admin-content">
+      
+      <!-- DASHBOARD -->
+      <div *ngIf="activeSection === 'dashboard'">
+        <div class="content-header"><h1>Tableau de bord</h1><p>Bienvenue, <strong>Administrateur</strong></p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><span class="stat-nb">{{ formations.length }}</span><span class="stat-label">Formations</span></div>
+          <div class="stat-card"><div class="stat-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><span class="stat-nb">{{ formationsEntreprise.length }}</span><span class="stat-label">Entreprise</span></div>
+          <div class="stat-card"><div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><span class="stat-nb">{{ catalogue.length }}</span><span class="stat-label">Catalogue</span></div>
+          <div class="stat-card"><div class="stat-icon pink"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><span class="stat-nb">{{ actualites.length }}</span><span class="stat-label">Actualités</span></div>
+          <div class="stat-card"><div class="stat-icon gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><span class="stat-nb">{{ messages.length }}</span><span class="stat-label">Messages</span></div>
+        </div>
+        <button class="btn-reset" (click)="clearAllData()" title="Réinitialiser toutes les données"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Réinitialiser</button>
+      </div>
+
+      <!-- MESSAGES -->
+      <div *ngIf="activeSection === 'messages'">
+        <div class="content-header"><h1>Messages</h1><p>{{ messages.length }} message(s) - {{ getUnreadCount() }} non lu(s)</p></div>
+        <div class="card-list" *ngIf="!selectedMessage">
+          <div class="card-item" *ngFor="let msg of messages" [class.unread]="!msg.lu">
+            <div (click)="openMessage(msg)"><div class="card-header"><strong>{{ msg.nom }}</strong><span class="card-date">{{ msg.date | date:'dd/MM/yyyy' }}</span></div><div class="card-subject">{{ msg.sujet }}</div><p>{{ msg.message.substring(0, 100) }}...</p><span class="card-status new" *ngIf="!msg.lu">● Nouveau</span><span class="card-status read" *ngIf="msg.lu && msg.reponse">✓ Répondu</span></div>
+            <div class="card-actions"><button class="btn-delete" (click)="deleteMessage(msg.id)" title="Supprimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+          </div>
+          <p class="empty" *ngIf="messages.length === 0">Aucun message.</p>
+        </div>
+        <div *ngIf="selectedMessage" class="detail-panel">
+          <button class="btn-back" (click)="selectedMessage = null" title="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Retour</button>
+          <div class="detail-card"><h3>{{ selectedMessage.nom }}</h3><p><strong>Email :</strong> {{ selectedMessage.email }}</p><p><strong>Téléphone :</strong> {{ selectedMessage.telephone }}</p><p><strong>Sujet :</strong> {{ selectedMessage.sujet }}</p><div class="detail-message"><strong>Message :</strong><p>{{ selectedMessage.message }}</p></div><label>Réponse :</label><textarea [(ngModel)]="replyText" rows="4" placeholder="Écrire une réponse..." title="Réponse"></textarea><button class="btn-save" (click)="sendReply()" title="Envoyer">Envoyer la réponse</button></div>
+        </div>
+      </div>
+
+      <!-- FORMATIONS -->
+      <div *ngIf="activeSection === 'formations'">
+        <div class="content-header"><h1>Formations</h1><p>{{ formations.length }} formation(s)</p><button class="btn-add" (click)="openNewFormation()" title="Ajouter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter</button></div>
+        <div class="form-panel" *ngIf="showFormationForm">
+          <div class="admin-input-group"><label>Titre</label><input [(ngModel)]="formationForm.titre" class="admin-input" placeholder="Titre" title="Titre"></div>
+          <div class="admin-input-group"><label>Catégorie</label><select [(ngModel)]="formationForm.categorie" class="admin-input" title="Catégorie"><option value="langues">Langues</option><option value="bureautique">Bureautique</option></select></div>
+          <div class="admin-input-group"><label>Description</label><textarea [(ngModel)]="formationForm.description" class="admin-input" rows="3" placeholder="Description" title="Description"></textarea></div>
+          <div class="form-row"><div class="admin-input-group"><label>Niveau</label><input [(ngModel)]="formationForm.niveau" class="admin-input" placeholder="Niveau" title="Niveau"></div><div class="admin-input-group"><label>Durée</label><input [(ngModel)]="formationForm.duree" class="admin-input" placeholder="Durée" title="Durée"></div></div>
+          <label class="check-label"><input type="checkbox" [(ngModel)]="formationForm.populaire" title="Populaire"> Populaire</label>
+          <div class="form-actions"><button type="button" class="btn-save" (click)="saveFormation()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelFormation()" title="Annuler">Annuler</button></div>
+        </div>
+        <div class="card-list"><div class="card-item" *ngFor="let f of formations"><div class="card-header"><strong>{{ f.titre }}</strong><span>{{ f.categorie }} · {{ f.niveau }} · {{ f.duree }}</span></div><p>{{ f.description.substring(0, 80) }}...</p><div class="card-actions"><button class="btn-edit" (click)="openEditFormation(f)" title="Modifier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-delete" (click)="deleteFormation(f.id)" title="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div></div>
+      </div>
+
+      <!-- ENTREPRISE -->
+      <div *ngIf="activeSection === 'entreprise'">
+        <div class="content-header"><h1>Formations Entreprise</h1><p>{{ formationsEntreprise.length }} formation(s)</p><button class="btn-add" (click)="openNewFormationEntreprise()" title="Ajouter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter</button></div>
+        <div class="form-panel" *ngIf="showFormationEntrepriseForm">
+          <div class="admin-input-group"><label>Titre</label><input [(ngModel)]="formationEntrepriseForm.titre" class="admin-input" placeholder="Titre" title="Titre"></div>
+          <div class="admin-input-group"><label>Catégorie</label><select [(ngModel)]="formationEntrepriseForm.categorie" class="admin-input" title="Catégorie"><option value="langues">Langues</option><option value="bureautique">Bureautique</option></select></div>
+          <div class="admin-input-group"><label>Description</label><textarea [(ngModel)]="formationEntrepriseForm.description" class="admin-input" rows="3" placeholder="Description" title="Description"></textarea></div>
+          <div class="form-row"><div class="admin-input-group"><label>Niveau</label><input [(ngModel)]="formationEntrepriseForm.niveau" class="admin-input" placeholder="Niveau" title="Niveau"></div><div class="admin-input-group"><label>Durée</label><input [(ngModel)]="formationEntrepriseForm.duree" class="admin-input" placeholder="Durée" title="Durée"></div></div>
+          <label class="check-label"><input type="checkbox" [(ngModel)]="formationEntrepriseForm.populaire" title="Populaire"> Populaire</label>
+          <div class="form-actions"><button type="button" class="btn-save" (click)="saveFormationEntreprise()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelFormationEntreprise()" title="Annuler">Annuler</button></div>
+        </div>
+        <div class="card-list"><div class="card-item" *ngFor="let f of formationsEntreprise"><div class="card-header"><strong>{{ f.titre }}</strong><span>{{ f.categorie }} · {{ f.niveau }} · {{ f.duree }}</span></div><p>{{ f.description.substring(0, 80) }}...</p><div class="card-actions"><button class="btn-edit" (click)="openEditFormationEntreprise(f)" title="Modifier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-delete" (click)="deleteFormationEntreprise(f.id)" title="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div></div>
+      </div>
+
+      <!-- CATALOGUE -->
+      <div *ngIf="activeSection === 'catalogue'">
+        <div class="content-header"><h1>Catalogue</h1><p>{{ catalogue.length }} élément(s)</p><button class="btn-add" (click)="openNewCatalogue()" title="Ajouter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter</button></div>
+        <div class="form-panel" *ngIf="showCatalogueForm">
+          <div class="admin-input-group"><label>Titre</label><input [(ngModel)]="catalogueForm.titre" class="admin-input" placeholder="Titre" title="Titre"></div>
+          <div class="admin-input-group"><label>Type</label><select [(ngModel)]="catalogueForm.type" class="admin-input" title="Type"><option value="Langues">Langues</option><option value="Bureautique">Bureautique</option></select></div>
+          <div class="admin-input-group"><label>Description</label><textarea [(ngModel)]="catalogueForm.description" class="admin-input" rows="3" placeholder="Description" title="Description"></textarea></div>
+          <div class="form-row"><div class="admin-input-group"><label>Niveau</label><input [(ngModel)]="catalogueForm.niveau" class="admin-input" placeholder="Niveau" title="Niveau"></div><div class="admin-input-group"><label>Durée</label><input [(ngModel)]="catalogueForm.duree" class="admin-input" placeholder="Durée" title="Durée"></div></div>
+          <div class="admin-input-group"><label>Image</label><input type="file" (change)="onCatalogueImageSelected($event)" accept="image/*" class="admin-input" title="Image"><div class="image-preview" *ngIf="catalogueForm.image"><img [src]="catalogueForm.image" alt="Aperçu" title="Aperçu" /></div></div>
+          <div class="form-actions"><button type="button" class="btn-save" (click)="saveCatalogue()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelCatalogue()" title="Annuler">Annuler</button></div>
+        </div>
+        <div class="card-list"><div class="card-item" *ngFor="let c of catalogue"><div class="card-header"><strong>{{ c.titre }}</strong><span>{{ c.type }} · {{ c.niveau }} · {{ c.duree }}</span></div><p>{{ c.description.substring(0, 80) }}...</p><div class="card-actions"><button class="btn-edit" (click)="openEditCatalogue(c)" title="Modifier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-delete" (click)="deleteCatalogue(c.id)" title="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div></div>
+      </div>
+
+      <!-- ACTUALITÉS -->
+      <div *ngIf="activeSection === 'actualites'">
+        <div class="content-header"><h1>Actualités</h1><p>{{ actualites.length }} actualité(s)</p><button class="btn-add" (click)="openNewActualite()" title="Ajouter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter</button></div>
+        <div class="form-panel" *ngIf="showActualiteForm">
+          <div class="admin-input-group"><label>Titre</label><input [(ngModel)]="actualiteForm.titre" class="admin-input" placeholder="Titre" title="Titre"></div>
+          <div class="admin-input-group"><label>Description</label><textarea [(ngModel)]="actualiteForm.description" class="admin-input" rows="3" placeholder="Description" title="Description"></textarea></div>
+          <div class="form-row"><div class="admin-input-group"><label>Date</label><input type="date" [(ngModel)]="actualiteForm.date" class="admin-input" title="Date"></div><div class="admin-input-group"><label>Tag</label><select [(ngModel)]="actualiteForm.tag" class="admin-input" title="Tag"><option>Langues</option><option>Bureautique</option><option>Centre</option><option>Réussite</option></select></div></div>
+          <label class="check-label"><input type="checkbox" [(ngModel)]="actualiteForm.featured" title="En avant"> Mettre en avant</label>
+          <div class="form-actions"><button type="button" class="btn-save" (click)="saveActualite()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelActualite()" title="Annuler">Annuler</button></div>
+        </div>
+        <div class="card-list"><div class="card-item" *ngFor="let a of actualites"><div class="card-header"><strong>{{ a.titre }}</strong><span>{{ a.date }} · {{ a.tag }} <span class="featured-star" *ngIf="a.featured">⭐</span></span></div><p>{{ a.description.substring(0, 80) }}...</p><div class="card-actions"><button class="btn-edit" (click)="openEditActualite(a)" title="Modifier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-delete" (click)="deleteActualite(a.id)" title="Supprimer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- POPUP CHANGER IDENTIFIANT -->
+  <div class="password-overlay" *ngIf="showUsernameForm" (click)="cancelUsernameForm()">
+    <div class="password-box" (click)="$event.stopPropagation()"><h3>Changer l'identifiant</h3>
+      <div class="admin-input-group"><label>Ancien identifiant</label><input type="text" [(ngModel)]="oldUsername" class="admin-input" disabled title="Ancien identifiant"></div>
+      <div class="admin-input-group"><label>Nouvel identifiant</label><input type="text" [(ngModel)]="newUsername" class="admin-input" placeholder="Nouvel identifiant" title="Nouvel identifiant"></div>
+      <div class="admin-input-group"><label>Mot de passe (pour confirmer)</label><div class="admin-input-wrapper"><input [type]="showIdPassword ? 'text' : 'password'" [(ngModel)]="password" class="admin-input" placeholder="Votre mot de passe" title="Mot de passe"><button type="button" class="toggle-eye" (click)="showIdPassword = !showIdPassword" title="Afficher/masquer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <p class="password-message" *ngIf="passwordMessage">{{ passwordMessage }}</p>
+      <div class="form-actions"><button class="btn-save" (click)="changeUsername()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelUsernameForm()" title="Annuler">Annuler</button></div>
+    </div>
+  </div>
+
+  <!-- POPUP CHANGER MOT DE PASSE -->
+  <div class="password-overlay" *ngIf="showPasswordForm" (click)="cancelPasswordForm()">
+    <div class="password-box" (click)="$event.stopPropagation()"><h3>Changer le mot de passe</h3>
+      <div class="admin-input-group"><label>Ancien mot de passe</label><div class="admin-input-wrapper"><input [type]="showOldPassword ? 'text' : 'password'" [(ngModel)]="oldPassword" class="admin-input" placeholder="Ancien mot de passe" title="Ancien mot de passe"><button type="button" class="toggle-eye" (click)="showOldPassword = !showOldPassword" title="Afficher/masquer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="admin-input-group"><label>Nouveau mot de passe</label><div class="admin-input-wrapper"><input [type]="showNewPassword ? 'text' : 'password'" [(ngModel)]="newPassword" class="admin-input" placeholder="Nouveau mot de passe" title="Nouveau mot de passe"><button type="button" class="toggle-eye" (click)="showNewPassword = !showNewPassword" title="Afficher/masquer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div class="admin-input-group"><label>Confirmer le mot de passe</label><div class="admin-input-wrapper"><input [type]="showConfirmPassword ? 'text' : 'password'" [(ngModel)]="confirmPassword" class="admin-input" placeholder="Confirmer" title="Confirmer"><button type="button" class="toggle-eye" (click)="showConfirmPassword = !showConfirmPassword" title="Afficher/masquer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <p class="password-message" *ngIf="passwordMessage">{{ passwordMessage }}</p>
+      <div class="form-actions"><button class="btn-save" (click)="changePassword()" title="Enregistrer">Enregistrer</button><button type="button" class="btn-cancel" (click)="cancelPasswordForm()" title="Annuler">Annuler</button></div>
+    </div>
+  </div>
+
+</div>

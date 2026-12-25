@@ -1,0 +1,30 @@
+<header>
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">T2B</div>
+      <span class="logo-text">T2B <span>Learning</span></span>
+    </div>
+    <ul>
+      <li><a routerLink="/">Accueil</a></li>
+      <li><a routerLink="/formations">Formations</a></li>
+      <li><a routerLink="/entreprise">Pour Entreprise</a></li>
+      <li><a routerLink="/catalogue">Catalogue</a></li>
+      <li><a routerLink="/actualites">Actualités</a></li>
+      <li><a routerLink="/a-propos">À propos</a></li>
+      <li><a routerLink="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<button class="scroll-top" (click)="scrollToTop()" title="Retour en haut">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+<main [class.admin-mode]="isAdminRoute()">
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <p>© 2026 T2B Learning – Centre de formation en langues et bureautique</p>
+  <a routerLink="/mentions-legales" class="footer-link">Mentions légales</a>
+</footer>
